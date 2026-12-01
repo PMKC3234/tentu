@@ -27,7 +27,7 @@ jobs:
       - name: Lane çalıştır
         run: |
           LANE="${{ github.event.inputs.lane }}"
-          [ -z "$LANE" ] && LANE="$(cat ci/lane.txt | tr -d '[:space:]')"
+          [ -z "$LANE" ] && LANE="$(head -1 ci/lane.txt | tr -d '[:space:]')"
           for L in $(echo "$LANE" | tr ',' ' '); do bundle exec fastlane ios "$L"; done
       - uses: actions/upload-artifact@v4
         if: always()
