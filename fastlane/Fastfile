@@ -1,11 +1,13 @@
 default_platform(:ios)
 APP_ID = "com.pmkcsoftware.tentu"
 TEAM  = "WQ4JAP87KJ"
+KEY_ID = ENV.fetch("ASC_KEY_ID", "") .then { |v| v.empty? ? "B7GZ6PZ2J9" : v }
+ISSUER = ENV.fetch("ASC_ISSUER_ID", "") .then { |v| v.empty? ? "fe0d3a00-9fde-4fde-b34e-6e3684dafeff" : v }
 
 platform :ios do
   def api_key
     @api_key ||= app_store_connect_api_key(
-      key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"],
+      key_id: KEY_ID, issuer_id: ISSUER,
       key_content: ENV["ASC_KEY_P8"], is_key_content_base64: false, in_house: false)
   end
 
@@ -30,7 +32,7 @@ platform :ios do
     latest = latest_testflight_build_number(app_identifier: APP_ID, api_key: api_key, initial_build_number: 0) rescue 0
     build = latest + 1
     increment_build_number(xcodeproj: "ios/App/App.xcodeproj", build_number: build)
-    auth = "-allowProvisioningUpdates -authenticationKeyPath #{key_path} -authenticationKeyID #{ENV['ASC_KEY_ID']} -authenticationKeyIssuerID #{ENV['ASC_ISSUER_ID']}"
+    auth = "-allowProvisioningUpdates -authenticationKeyPath #{key_path} -authenticationKeyID #{KEY_ID} -authenticationKeyIssuerID #{ISSUER}"
     build_app(
       project: "ios/App/App.xcodeproj", scheme: "App", configuration: "Release",
       export_method: "app-store", clean: true, output_directory: "build", output_name: "Tentu.ipa",
