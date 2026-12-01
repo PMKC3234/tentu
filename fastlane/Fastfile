@@ -1,0 +1,58 @@
+default_platform(:ios)
+APP_ID = "com.pmkcsoftware.tentu"
+TEAM  = "WQ4JAP87KJ"
+
+platform :ios do
+  def api_key
+    @api_key ||= app_store_connect_api_key(
+      key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"],
+      key_content: ENV["ASC_KEY_P8"], is_key_content_base64: false, in_house: false)
+  end
+
+  desc "Bundle ID'yi oluşturur (yoksa)"
+  lane :setup do
+    api_key
+    Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from(hash: api_key)
+    existing = Spaceship::ConnectAPI::BundleId.find(APP_ID)
+    if existing
+      UI.success("Bundle ID zaten var: #{APP_ID}")
+    else
+      Spaceship::ConnectAPI::BundleId.create(name: "Tentu", identifier: APP_ID, platform: "IOS")
+      UI.success("Bundle ID oluşturuldu: #{APP_ID}")
+    end
+  end
+
+  desc "Derler ve TestFlight'a yükler"
+  lane :beta do
+    api_key
+    key_path = File.expand_path("../ci/AuthKey.p8", __dir__)
+    File.write(key_path, ENV["ASC_KEY_P8"])
+    latest = latest_testflight_build_number(app_identifier: APP_ID, api_key: api_key, initial_build_number: 0) rescue 0
+    build = latest + 1
+    increment_build_number(xcodeproj: "ios/App/App.xcodeproj", build_number: build)
+    auth = "-allowProvisioningUpdates -authenticationKeyPath #{key_path} -authenticationKeyID #{ENV['ASC_KEY_ID']} -authenticationKeyIssuerID #{ENV['ASC_ISSUER_ID']}"
+    build_app(
+      project: "ios/App/App.xcodeproj", scheme: "App", configuration: "Release",
+      export_method: "app-store", clean: true, output_directory: "build", output_name: "Tentu.ipa",
+      xcargs: "#{auth} DEVELOPMENT_TEAM=#{TEAM} CODE_SIGN_STYLE=Automatic PRODUCT_BUNDLE_IDENTIFIER=#{APP_ID}",
+      export_xcargs: auth,
+      export_options: { signingStyle: "automatic", teamID: TEAM })
+    upload_to_testflight(api_key: api_key, skip_waiting_for_build_processing: true)
+    UI.success("TestFlight'a yüklendi: yapı #{build}")
+  end
+
+  desc "Mağaza metinlerini ve ekran görüntülerini yükler"
+  lane :metadata do
+    deliver(api_key: api_key, app_identifier: APP_ID, skip_binary_upload: true, skip_app_version_update: false,
+            app_version: "1.0.0", force: true, submit_for_review: false, precheck_include_in_app_purchases: false,
+            overwrite_screenshots: true, run_precheck_before_submit: false)
+  end
+
+  desc "Son yapıyı Apple incelemesine gönderir"
+  lane :submit do
+    deliver(api_key: api_key, app_identifier: APP_ID, skip_binary_upload: true, skip_screenshots: true, skip_metadata: true,
+            app_version: "1.0.0", force: true, submit_for_review: true, automatic_release: true,
+            precheck_include_in_app_purchases: false, run_precheck_before_submit: false,
+            submission_information: { add_id_info_uses_idfa: false, export_compliance_uses_encryption: false, content_rights_contains_third_party_content: false })
+  end
+end

@@ -1,0 +1,1 @@
+Tentu hesap gerektirmez. Uygulama açıldığında kısa bir tanıtım gösterilir; 'Atla' ile geçilebilir. Konum izni yalnızca Keşfet ekranındaki 'Yakınımdakiler' düğmesine basıldığında istenir ve kampları mesafeye göre sıralamak için kullanılır. 'Yol Tarifi Al' seçilen harita uygulamasını (Apple, Google veya Yandex) açar. Tüm veriler cihazda saklanır.

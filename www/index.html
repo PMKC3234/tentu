@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#2F6B4F">
+<title>Tentu</title>
+<style>
+:root{--p:#2F6B4F;--a:#E07B39;--bg:#F6F3EC;--card:#fff;--t:#1F2A24;--t2:#5f6a63;--l:#E2DDD0;--f:#D64545;--soft:#eef4f0;--chip:#fff;--seg:#ece8de;--sheet:#fff}
+:root.dark{--p:#5fb38a;--a:#F08A4B;--bg:#121614;--card:#1c221f;--t:#eef2ef;--t2:#a3aea7;--l:#2c3530;--f:#ef6b6b;--soft:#1f2a24;--chip:#1c221f;--seg:#232b27;--sheet:#1c221f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--t);font:400 15px/1.45 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+#app{max-width:520px;margin:0 auto;min-height:100vh;position:relative}
+.scr{display:none;padding:calc(12px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom))}.scr.on{display:block}#detail{padding:0}
+.top{display:flex;align-items:center;gap:8px;padding:4px 0 12px;color:var(--p)}.logo{font-size:24px;font-weight:800;letter-spacing:-.3px}
+.h2{font-size:26px;font-weight:800;margin:4px 0 14px;letter-spacing:-.3px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--l);border-radius:12px;padding:0 12px;height:48px;color:var(--t2)}
+.search input{border:0;outline:0;flex:1;font-size:16px;background:none;height:100%;color:var(--t)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px -16px;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--l);background:var(--chip);font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;color:var(--t)}
+.chip.on{background:var(--p);color:#fff;border-color:var(--p)}select.chip{appearance:none;-webkit-appearance:none;padding-right:16px}
+.sep{width:1px;background:var(--l);flex:none;margin:8px 0}
+.cnt{color:var(--t2);font-size:13px;font-weight:500;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--card);border-radius:14px;margin-bottom:12px;border:1px solid var(--l);overflow:hidden}
+.card:active{transform:scale(.99)}
+.thumb{height:132px;position:relative}.thumb svg,.sv svg,.gi svg,.mini svg{display:block}
+.thumb .hb{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);color:#5f6a63}
+.thumb .km{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:10px}
+.cb{padding:12px 16px 14px}.cb.ch{padding-right:6px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.grow{flex:1;min-width:0}
+.mini{width:56px;height:56px;border-radius:10px;overflow:hidden;flex:none}.acts{display:flex;flex-direction:column}
+h3{font-size:17px;font-weight:650}
+.sub{color:var(--t2);font-size:13px;display:flex;align-items:center;gap:4px;margin-top:2px}
+.hb{width:44px;height:44px;border:0;background:none;color:var(--t2);display:grid;place-items:center;border-radius:22px;flex:none}
+.hb.on{color:var(--f)!important}.hb.on path{fill:currentColor}.hb.nv{color:var(--p)}
+.cf{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:#e6efe9;color:#2F6B4F}
+.badge.karavan{background:#fbeadf;color:#b65a20}.badge.ikisi{background:#ece7f6;color:#5b4a8a}
+.ams{display:flex;gap:8px;color:var(--p)}
+.np{color:var(--t2);font-size:14px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.empty{text-align:center;padding:48px 16px;color:var(--t2);display:flex;flex-direction:column;align-items:center;gap:12px}.empty svg{opacity:.5}
+.btn{min-height:48px;border-radius:12px;border:0;font-size:15px;font-weight:650;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.a{background:var(--a);color:#fff}.btn.p{background:var(--p);color:#fff}.btn.g{background:var(--seg);color:var(--t)}.btn.r{background:var(--f);color:#fff}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--l);display:flex;z-index:5}
+.tabs.hide{display:none}
+.tabs button{flex:1;border:0;background:none;color:var(--t2);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs button.on{color:var(--p)}
+.seg{display:flex;background:var(--seg);border-radius:12px;padding:3px;margin-bottom:16px}
+.seg button{flex:1;height:40px;border:0;background:none;border-radius:10px;font-size:14px;font-weight:600;color:var(--t2)}
+.seg button.on{background:var(--card);color:var(--p);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hero{height:calc(270px + env(safe-area-inset-top));position:relative;color:#fff;border-radius:0 0 22px 22px;overflow:hidden}
+.sv,.hg{position:absolute;inset:0}.hg{background:linear-gradient(rgba(0,0,0,.35),transparent 32%,transparent 50%,rgba(10,25,18,.8))}
+.dtop{position:absolute;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 16px 0;display:flex;justify-content:space-between;gap:8px;z-index:2}
+.dtop .r{display:flex;gap:8px}
+.ib,.hero .hb{width:44px;height:44px;border:0;background:rgba(0,0,0,.35);color:#fff;border-radius:22px;display:grid;place-items:center}
+.hero .hb.on{background:#fff}
+.ht{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}.ht h1{font-size:24px;font-weight:800}.ht p{opacity:.92;font-size:14px}
+.tag{display:inline-block;font-size:11px;background:rgba(0,0,0,.4);padding:2px 8px;border-radius:10px;margin-bottom:6px}
+.db{padding:16px 16px calc(110px + env(safe-area-inset-bottom))}
+section{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid var(--l)}
+h4{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal button{border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--seg);padding:0}.gal button.on{border-color:var(--a)}
+.gi{height:72px}.gal span{display:block;font-size:12px;padding:6px 0;color:var(--t2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.am{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:12px;background:var(--soft);color:var(--p);font-size:13px;font-weight:600}
+.am.off{opacity:.45}.am small{font-size:11px;font-weight:500}
+.coord{display:flex;align-items:center;justify-content:space-between;gap:8px}code{font:14px ui-monospace,Menlo,monospace}
+.cp{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--l);background:var(--bg);display:flex;align-items:center;gap:6px;font-weight:600}
+textarea{width:100%;min-height:110px;border:1px solid var(--l);border-radius:12px;padding:12px;font-size:16px;resize:vertical;background:var(--bg);color:var(--t);outline-color:var(--p)}
+#ns{color:var(--t2);font-size:12px}
+.fb{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;padding:16px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);display:flex;gap:8px;z-index:4}
+.fb .btn{flex:1}.fb .btn.a{flex:1.3;box-shadow:0 4px 12px rgba(224,123,57,.35)}
+.ov{position:fixed;inset:0;background:rgba(10,20,15,.5);display:none;z-index:20;align-items:flex-end;justify-content:center}.ov.on{display:flex}#dl{align-items:center}
+.sheet{background:var(--sheet);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.dlg{background:var(--sheet);border-radius:16px;padding:20px;width:calc(100% - 48px);max-width:340px}.dlg p{color:var(--t2);margin-top:6px}
+.row{display:flex;gap:8px;margin-top:16px}.row .btn{flex:1}.wide{width:100%;margin-top:10px}
+label{display:block;font-size:13px;font-weight:600;color:var(--t2);margin-top:14px}
+.sel{width:100%;height:48px;border:1px solid var(--l);border-radius:12px;padding:0 12px;font-size:16px;background:var(--bg);margin-top:6px;color:var(--t)}
+.dist{background:rgba(224,123,57,.12);border-radius:12px;padding:12px;margin:16px 0;color:var(--a)}.dist b{font-size:18px}
+.dist small,.stops small{display:block;color:var(--t2);font-size:12px}
+.stops{list-style:none}.stops li{display:flex;gap:12px;align-items:center;padding:6px 0;position:relative}
+.stops li:not(:last-child)::after{content:'';position:absolute;left:5px;top:28px;height:calc(100% - 16px);width:2px;background:var(--l)}
+.dot{width:12px;height:12px;border-radius:6px;background:var(--p);flex:none;box-shadow:0 0 0 3px var(--soft)}.dot.end{background:var(--a)}
+.nav{display:flex;align-items:center;gap:12px;min-height:60px;width:100%;padding:8px 12px;border:1px solid var(--l);border-radius:12px;margin-top:10px;background:var(--card);text-align:left}
+.nav b{display:block;font-weight:650}.nav small{color:var(--t2);font-size:12px}.nav small.pf{color:var(--a);font-weight:700}
+.nl{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}.go{margin-left:auto;color:var(--t2)}
+.hint{font-size:12px;color:var(--t2);margin-top:10px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;width:100%;border:0;background:none;text-align:left;border-top:1px solid var(--l);padding:4px 0}
+.set:first-of-type{border-top:0}.set span{color:var(--t2);font-size:14px}.set .sel{width:auto;margin:0;height:40px}
+.prose p,.prose li{color:var(--t);font-size:15px;margin-bottom:10px}.prose ul{padding-left:18px}.prose h3{margin:14px 0 6px}
+.ob{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+.ob .art{flex:1;display:grid;place-items:center}.ob .art svg{width:100%;max-width:340px;border-radius:24px}
+.ob h2{font-size:26px;font-weight:800;margin-bottom:8px}.ob p{color:var(--t2);font-size:16px;margin-bottom:20px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--l)}.dots i.on{width:22px;background:var(--p)}
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:#1F2A24;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.card:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="scr on" id="kesfet">
+<div class="top"><span id="logo"></span><span class="logo">Tentu</span></div>
+<div class="search" id="sbox"><input id="q" type="search" placeholder="Kamp, il veya özellik ara" autocomplete="off" aria-label="Kamp ara"></div>
+<div class="chips" id="chips"></div>
+<div class="cnt"><span id="cnt"></span><button class="chip" id="near" data-act="near"></button></div>
+<div id="list"></div>
+</div>
+<div class="scr" id="fav"><h2 class="h2">Favorilerim</h2><div id="favl"></div></div>
+<div class="scr" id="plan"><h2 class="h2">Planım</h2>
+<div class="seg"><button data-act="ptab" data-v="n">Notlar</button><button data-act="ptab" data-v="p">Yol Planları</button></div>
+<div id="pbody"></div></div>
+<div class="scr" id="ayar"><h2 class="h2">Ayarlar</h2><div id="abody"></div></div>
+<div class="scr" id="detail"></div>
+<div class="scr" id="doc"></div>
+<nav class="tabs" id="tabs"></nav>
+</div>
+<div class="ov" id="sh"><div class="sheet" id="shc" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="dl"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const VERSION='1.0.0',SUPPORT='https://pmkc3234.github.io/tentu/destek.html',PRIVACY='https://pmkc3234.github.io/tentu/gizlilik.html';
+/* ---------- native bridge (Capacitor) with web fallbacks ---------- */
+const Cap=window.Capacitor,isNative=!!(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform());
+const plug=n=>isNative&&Cap.registerPlugin?Cap.registerPlugin(n):null;
+const Haptics=plug('Haptics'),Share=plug('Share'),Geo=plug('Geolocation'),Launcher=plug('AppLauncher'),Prefs=plug('Preferences'),StatusBar=plug('StatusBar'),Splash=plug('SplashScreen');
+const tap=()=>{try{Haptics&&Haptics.impact({style:'LIGHT'})}catch(e){}};
+async function openURL(u){try{if(Launcher){await Launcher.openUrl({url:u});return}}catch(e){}window.open(u,'_blank')}
+/* ---------- icons ---------- */
+const ic=(p,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={heart:'<path d="M12 20.5s-7.5-4.6-9.4-9.1C1.2 8 3.4 4.8 6.8 4.8c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.4 0 5.6 3.2 4.2 6.6-1.9 4.5-9.4 9.1-9.4 9.1z"/>',
+e:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',s:'<path d="M12 2.5S5 10 5 15a7 7 0 0014 0c0-5-7-12.5-7-12.5z"/>',
+d:'<path d="M4 21V8a4 4 0 018 0"/><path d="M8 8h8M9 13v1M12 13v1M15 13v1M10 17v1M14 17v1"/>',back:'<path d="M15 5l-7 7 7 7"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',pin:'<path d="M12 21s-6-6-6-11a6 6 0 0112 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+tent:'<path d="M3 20L12 4l9 16H3zM9 20l3-6 3 6"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',note:'<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/>',
+nav:'<path d="M3 11l18-8-8 18-2-8z"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
+share:'<path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/>',loc:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/>',chev:'<path d="M9 6l6 6-6 6"/>'};
+/* ---------- data ---------- */
+const TYP={cadir:'Çadır',karavan:'Karavan',ikisi:'Çadır + Karavan'},AM={e:'Elektrik',s:'Su',d:'Duş'};
+const C=[[1,'Kabak Koyu Kamp','Muğla','cadir','sd',36.462,29.127,'Likya Yolu üzerinde, çam ormanlarıyla çevrili sakin bir koyda teraslı çadır alanları.'],
+[2,'Faralya Doğa Kampı','Muğla','cadir','esd',36.493,29.133,'Kelebekler Vadisi manzaralı, yürüyüş rotalarına yakın aile işletmesi kamp.'],
+[3,'Bozcaada Ayazma Kamp','Çanakkale','ikisi','esd',39.803,26.031,'Ayazma plajına yürüme mesafesinde, rüzgârlı ama serin bir ada kampı.'],
+[4,'Assos Kadırga Koyu','Çanakkale','ikisi','esd',39.476,26.302,'Zeytinlikler arasında, denize sıfır gölgeli kamp ve karavan alanı.'],
+[5,'Kazdağları Kamp','Balıkesir','ikisi','esd',39.701,26.902,'Oksijeni bol orman içinde, şelale yürüyüşlerine başlangıç noktası.'],
+[6,'Olimpos Kamp','Antalya','cadir','esd',36.399,30.472,'Antik kente ve plaja yakın, ağaç evleri ve çadır alanları olan klasik kamp.'],
+[7,'Çıralı Karavan Park','Antalya','karavan','esd',36.411,30.481,'Kumsala yakın, düz zeminli karavan parkı.'],
+[8,'Kaş Karavan Park','Antalya','karavan','esd',36.202,29.632,'Meis manzaralı, şehir merkezine yürüme mesafesinde karavan alanı.'],
+[9,'Adrasan Koyu Kamp','Antalya','ikisi','sd',36.302,30.468,'Sakin koy, tekne turları ve dere kenarı gölgelik alanlar.'],
+[10,'Saklıkent Vadi Kamp','Muğla','cadir','s',36.468,29.401,'Kanyon girişine yakın, serin dere kenarında basit kamp alanı.'],
+[11,'Akyaka Karavan Park','Muğla','karavan','esd',37.053,28.329,'Azmak nehrine ve rüzgâr sörfü plajına yakın karavan parkı.'],
+[12,'Abant Gölü Kamp','Bolu','ikisi','es',40.603,31.282,'Göl kıyısında, çam ormanları içinde dört mevsim kamp.'],
+[13,'Yedigöller Kamp','Bolu','cadir','s',40.941,31.732,'Milli park içinde, sonbaharda renk cümbüşü sunan göller arasında kamp.'],
+[14,'Ağva Dere Kampı','İstanbul','ikisi','esd',41.134,29.851,'Göksu deresi kıyısında, İstanbul\'a yakın hafta sonu kaçamağı.'],
+[15,'Kilyos Kamp','İstanbul','cadir','esd',41.248,29.021,'Karadeniz kıyısında kumsala yakın, şehirden kolay ulaşılan kamp.'],
+[16,'İğneada Longoz Kamp','Kırklareli','ikisi','esd',41.881,27.982,'Longoz ormanları ile deniz arasında, kuş gözlemi için ideal.'],
+[17,'Uzungöl Kamp','Trabzon','ikisi','es',40.619,40.292,'Göl ve yayla manzarası eşliğinde serin yaz kampı.'],
+[18,'Ayder Yaylası Kamp','Rize','cadir','sd',40.952,41.104,'Kaplıcalara yakın, sisli yaylalarda yeşil çadır alanları.'],
+[19,'Kapadokya Karavan Park','Nevşehir','karavan','esd',38.642,34.828,'Peri bacaları ve sabah balonları manzaralı karavan parkı.'],
+[20,'Ihlara Vadisi Kamp','Aksaray','ikisi','es',38.251,34.302,'Melendiz çayı kenarında, vadi yürüyüşüne başlangıç kampı.'],
+[21,'Nemrut Krater Gölü','Bitlis','cadir','',38.652,42.232,'Krater gölü kıyısında, olanağı az ama eşsiz doğal kamp noktası.'],
+[22,'Van Gölü Edremit Kamp','Van','ikisi','esd',38.421,43.262,'Göl kıyısında gün batımı manzaralı, Akdamar\'a yakın kamp.'],
+[23,'Salda Gölü Kamp','Burdur','ikisi','s',37.552,29.683,'Turkuaz suları ve beyaz kumsalıyla bilinen göle yakın kamp alanı.'],
+[24,'Eğirdir Altınkum Kamp','Isparta','ikisi','esd',37.882,30.842,'Göl kenarında kumsal, bisiklet ve tekne aktiviteleri.'],
+[25,'Gökçeada Aydıncık Kamp','Çanakkale','ikisi','esd',40.132,25.982,'Rüzgâr sörfçülerinin gözdesi, tuz gölüne yakın kumsal kampı.'],
+[26,'Foça Karavan Park','İzmir','karavan','esd',38.671,26.752,'Tarihi Foça\'ya yakın, deniz kenarında gölgeli karavan parkı.'],
+[27,'Çeşme Kamp','İzmir','ikisi','esd',38.322,26.302,'Ilıca plajlarına yakın, yaz boyunca canlı bir kamp alanı.'],
+[28,'Amasra Kamp','Bartın','ikisi','es',41.751,32.392,'Karadeniz manzaralı yamaçta, tarihi kaleye yakın kamp.'],
+[29,'Sinop Akliman Kamp','Sinop','cadir','sd',42.052,35.082,'Koy ve ormanla çevrili sakin bir Karadeniz kampı.'],
+[30,'Soğuksu Milli Park','Ankara','ikisi','es',40.472,32.652,'Ankara\'ya yakın, çam ormanında serin ve düzenli kamp alanı.'],
+[31,'Datça Kamp','Muğla','ikisi','esd',36.722,27.687,'Badem ağaçları arasında, berrak koylara yakın kamp.'],
+[32,'Uludağ Sarıalan Kamp','Bursa','ikisi','es',40.101,29.131,'Milli park içinde yüksek rakımlı, yazın serin kamp alanı.'],
+[33,'Anamur Karavan Park','Mersin','karavan','esd',36.022,32.802,'Mamure kalesine yakın, muz bahçeleri arasında karavan parkı.'],
+[34,'Kemaliye Kamp','Erzincan','cadir','s',39.262,38.502,'Taş Yol ve Karanlık Kanyon\'a yakın, Fırat kıyısında kamp.'],
+[35,'Çıldır Gölü Kamp','Ardahan','ikisi','es',41.05,43.23,'Yüksek yaylada geniş göl kıyısı, serin yaz geceleri.'],
+[36,'Şavşat Karagöl Kamp','Artvin','cadir','s',41.31,42.43,'Ladin ormanlarıyla çevrili göl kenarında sakin kamp.'],
+[37,'Tortum Vadisi Kamp','Erzurum','ikisi','sd',40.66,41.65,'Şelale yürüyüşlerine yakın, vadi tabanında gölgeli alan.'],
+[38,'Sarıkamış Çamlığı Kamp','Kars','ikisi','es',40.33,42.59,'Sarıçam ormanı içinde, yazın serin, kışın karlı kamp.'],
+[39,'Doğubayazıt Kamp','Ağrı','ikisi','esd',39.52,44.13,'Ağrı Dağı manzaralı, tarihi saraya yakın kamp ve karavan alanı.'],
+[40,'Munzur Vadisi Kamp','Tunceli','cadir','s',39.24,39.37,'Munzur çayı kıyısında, vadi manzaralı doğal kamp.'],
+[41,'Hazar Gölü Kamp','Elazığ','ikisi','esd',38.49,39.42,'Göl kıyısında yüzme ve gün batımı için ideal kamp.'],
+[42,'Halfeti Fırat Kıyısı','Şanlıurfa','ikisi','es',37.25,37.87,'Fırat kenarında, tekne turlarına yakın sakin konaklama.'],
+[43,'Nemrut Dağı Kahta Kamp','Adıyaman','cadir','s',37.98,38.74,'Gün doğumu için dağa çıkanların başlangıç noktası.'],
+[44,'Hasankeyf Dicle Kıyısı','Batman','ikisi','s',37.71,41.41,'Dicle kıyısında, tarihi vadiye bakan kamp alanı.'],
+[45,'Erciyes Tekir Yaylası','Kayseri','ikisi','es',38.53,35.49,'Dağ eteğinde, yazın serin yaylada kamp ve karavan.'],
+[46,'Zigana Yaylası Kamp','Gümüşhane','cadir','s',40.62,39.4,'Sisli ormanlar ve yayla evleri arasında kamp.'],
+[47,'Palandöken Eteği Karavan','Erzurum','karavan','esd',39.86,41.27,'Şehre yakın, dağ manzaralı düzenli karavan alanı.'],
+[48,'Harbiye Defne Kamp','Hatay','ikisi','esd',36.12,36.14,'Şelaleli korunun yakınında, defne ağaçları arasında kamp.'],
+[49,'Levent Vadisi Kamp','Malatya','cadir','s',38.67,37.98,'Kanyon kenarında, manzara terasları olan doğal kamp.'],
+[50,'Eğil Baraj Gölü Kamp','Diyarbakır','ikisi','es',38.26,40.08,'Baraj gölü kıyısında, tarihi kaleye yakın kamp.'],
+[51,'Dara Antik Kent Yakını','Mardin','karavan','es',37.18,40.95,'Antik kente yakın, taş evler arasında karavan durağı.'],
+[52,'Solhan Yüzen Adalar','Bingöl','cadir','s',38.89,41.06,'Göl üzerinde yüzen adaları ile bilinen bölgede kamp.']];
+const SC='ddddoddddkdggodogmpkggggddddoodmdkggoomkggmkmomokgkg';
+const camps=C.map(a=>({id:a[0],n:a[1],il:a[2],t:a[3],am:a[4],lat:a[5],lon:a[6],d:a[7],sc:SC[a[0]-1]||'o'})),byId=id=>camps.find(c=>c.id===id);
+const P={'İstanbul':[41.01,28.98],'Ankara':[39.93,32.86],'İzmir':[38.42,27.14],'Bursa':[40.19,29.06],'Antalya':[36.9,30.7],'Adana':[37,35.32],'Konya':[37.87,32.48],'Gaziantep':[37.07,37.38],'Kayseri':[38.72,35.49],'Samsun':[41.29,36.33],'Trabzon':[41,39.72],'Erzurum':[39.9,41.27],'Diyarbakır':[37.91,40.24],'Van':[38.49,43.38],'Eskişehir':[39.78,30.52],'Denizli':[37.78,29.09],'Muğla':[37.22,28.36],'Çanakkale':[40.15,26.41],'Balıkesir':[39.65,27.88],'Afyonkarahisar':[38.76,30.54],'Sivas':[39.75,37.02],'Malatya':[38.36,38.31],'Bolu':[40.74,31.61],'Kastamonu':[41.38,33.78],'Sinop':[42.03,35.15],'Rize':[41.02,40.52],'Nevşehir':[38.62,34.71],'Aksaray':[38.37,34.03],'Mersin':[36.81,34.64],'Isparta':[37.76,30.55],'Burdur':[37.72,30.29],'Kırklareli':[41.73,27.22],'Edirne':[41.68,26.56],'Tekirdağ':[40.98,27.51],'Bitlis':[38.4,42.11],'Erzincan':[39.75,39.49],'Bartın':[41.63,32.34],'Kocaeli':[40.77,29.92],'Sakarya':[40.78,30.4],'Aydın':[37.85,27.85],'Kütahya':[39.42,29.98],'Ordu':[40.98,37.88],'Elazığ':[38.67,39.22],'Şanlıurfa':[37.16,38.79],'Hatay':[36.2,36.16],'Çorum':[40.55,34.95],'Yozgat':[39.82,34.81],'Zonguldak':[41.45,31.79],'Ağrı':[39.72,43.05],'Kars':[40.6,43.1],'Ardahan':[41.11,42.7],'Artvin':[41.18,41.82],'Tunceli':[39.11,39.55],'Adıyaman':[37.76,38.28],'Batman':[37.88,41.13],'Gümüşhane':[40.46,39.48],'Bingöl':[38.88,40.5],'Mardin':[37.31,40.74]};
+const NAV={a:['Apple Haritalar','#1F2A24','A','iPhone ile birlikte gelir',(c,o)=>`https://maps.apple.com/?${o?'saddr='+o+'&':''}daddr=${c.lat},${c.lon}&dirflg=d`],
+g:['Google Haritalar','#4285F4','G','Yüklüyse uygulamada açılır',(c,o)=>`https://www.google.com/maps/dir/?api=1${o?'&origin='+o:''}&destination=${c.lat},${c.lon}&travelmode=driving`],
+y:['Yandex Haritalar','#FC3F1D','Y','Trafik destekli rota',(c,o)=>`https://yandex.com.tr/harita/?rtext=${o}~${c.lat},${c.lon}&rtt=auto`]};
+const trS=(a,b)=>a.localeCompare(b,'tr');
+/* ---------- persistence: Preferences on device, localStorage on web ---------- */
+let S={favs:[],notes:{},plans:[],nav:'',theme:'sys',onb:false};
+async function load(){let raw=null;try{if(Prefs){raw=(await Prefs.get({key:'tentu'})).value}}catch(e){}
+  if(!raw){try{raw=localStorage.getItem('tentu')}catch(e){}}
+  if(!raw){try{const o={};for(const k of['favs','notes','plans','nav']){const v=localStorage.getItem('tentu_'+k)||localStorage.getItem('campify_'+k);if(v)o[k]=JSON.parse(v)}if(Object.keys(o).length)raw=JSON.stringify(o)}catch(e){}}
+  try{if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+  if(!Array.isArray(S.favs))S.favs=[];if(!Array.isArray(S.plans))S.plans=[];if(!S.notes||typeof S.notes!=='object')S.notes={};if(!NAV[S.nav])S.nav=''}
+let svT;function save(){clearTimeout(svT);svT=setTimeout(async()=>{const j=JSON.stringify(S);try{localStorage.setItem('tentu',j)}catch(e){}try{Prefs&&await Prefs.set({key:'tentu',value:j})}catch(e){}},150)}
+/* ---------- state ---------- */
+let view='kesfet',prev='kesfet',cur=null,ptab='n',pend=null,RT=null,lastFrom='İstanbul',hv='g',nt,tt,gid=0,me=null,nearOn=false;
+const F={q:'',t:'',am:[],il:''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
+/* ---------- illustrations ---------- */
+const PAL={g:['#8fc9e8','#e3f2f6','#ffd66b','#a9c4b4','#6f9a7c','#7aa35a','#3f93b8','#2f5d3f','#e9d9a8'],
+a:['#f08a5d','#fbd3a0','#ffb347','#b88a8a','#7a5e62','#7a7445','#c9805e','#3d3a2a','#e6b98a'],
+n:['#0f1a33','#34466e','#f4efc8','#2c3a58','#1d2940','#1e2d27','#2a3e66','#0e1b15','#5b5a4a']};
+const VAR=[['g','Gündüz'],['a','Gün batımı'],['n','Gece']];
+const pine=(x,y,s,c)=>`<path d="M${x} ${y-s*2.6}l${s} ${s*1.4}h${-s*.5}l${s*.8} ${s*1.2}h${-s*2.6}l${s*.8} ${-s*1.2}h${-s*.5}z" fill="${c}"/>`;
+const TN=x=>`<path d="M${x} 190L${x+30} 152L${x+60} 190z" fill="#E07B39"/><path d="M${x+30} 152L${x+21} 190h18z" fill="#8f4519"/>`;
+const KR=x=>`<rect x="${x}" y="160" width="64" height="26" rx="9" fill="#f6f3ec"/><rect x="${x+8}" y="166" width="16" height="9" rx="2" fill="#7fb3cc"/><rect x="${x+32}" y="166" width="10" height="16" rx="2" fill="#c9c2b2"/><rect x="${x}" y="177" width="64" height="3" fill="#2F6B4F"/><circle cx="${x+18}" cy="189" r="5" fill="#2a2a2a"/>`;
+function scene(c,v='g'){const p=PAL[v],k=c.sc,i=++gid,r=c.id*37%100;
+let s=`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="k${i}" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="400" height="200" fill="url(#k${i})"/>`;
+if(v==='n')for(let j=0;j<18;j++)s+=`<circle cx="${(j*73+r*3)%400}" cy="${(j*41+r)%90}" r="${j%3?.8:1.4}" fill="#fff" opacity=".8"/>`;
+s+=`<circle cx="${70+r*2.6}" cy="${v==='a'?100:42}" r="${v==='n'?11:17}" fill="${p[2]}"/><path d="M0 128L${40+r%50} ${78+r%22}L${130+r%20} 112L${200+r%40} ${62+r%18}L${290+r%20} 108L${340+r%30} ${82+r%20}L400 100V200H0z" fill="${p[3]}"/>`;
+if(k==='d'){s+=`<path d="M0 118Q70 96 160 142H0z" fill="${p[4]}"/><rect y="138" width="400" height="62" fill="${p[6]}"/>`;
+for(let j=0;j<6;j++)s+=`<path d="M${(j*67+r)%360} ${148+j%3*8}h22" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>`;
+s+=`<path d="M0 200V172Q120 152 250 176T400 166V200z" fill="${p[8]}"/>`+pine(30,130,7,p[7])+pine(55,126,9,p[7])+pine(85,134,6,p[7])}
+else if(k==='g'){s+=`<rect y="132" width="400" height="68" fill="${p[5]}"/><ellipse cx="200" cy="156" rx="160" ry="20" fill="${p[6]}"/><ellipse cx="170" cy="152" rx="60" ry="3" fill="#fff" opacity=".3"/>`;
+for(let j=0;j<6;j++)s+=pine(10+j*20,136+j%2*4,6+j%3*2,p[7])}
+else if(k==='m'){s+=`<path d="M40 160L165 42L290 160z" fill="${p[4]}"/><path d="M165 42L140 66L154 62L165 72L178 61L192 68z" fill="#fff" opacity=".92"/><path d="M220 160L300 78L380 160z" fill="${p[4]}" opacity=".85"/><path d="M300 78L285 93L300 90L315 93z" fill="#fff" opacity=".85"/><rect y="150" width="400" height="50" fill="${p[5]}"/>`;
+for(let j=0;j<5;j++)s+=pine(20+j*30,162,6,p[7])}
+else if(k==='o'){s+=`<rect y="140" width="400" height="60" fill="${p[5]}"/>`;for(let j=0;j<12;j++)s+=pine(j*36+r%20,150,9,p[4]);for(let j=0;j<6;j++)s+=pine(j*40+12,180,10,p[7])}
+else if(k==='k')s+=`<rect y="150" width="400" height="50" fill="${p[5]}"/><path d="M0 30L95 46L125 200H0z" fill="#b5653a"/><path d="M0 70L70 80L95 200H0z" fill="#9a5230"/><path d="M400 40L360 60L345 200H400z" fill="#a85a32"/><path d="M150 200L186 128H210L242 200z" fill="${p[6]}"/>`;
+else{s+=`<rect y="140" width="400" height="60" fill="#d8b98c"/>`;for(let j=0;j<6;j++){const x=12+j*38,yc=70+(j*23)%40;s+=`<path d="M${x} 162Q${x+14} ${yc} ${x+28} 162z" fill="#ecd3ab"/><ellipse cx="${x+14}" cy="${80+yc/2}" rx="6" ry="4" fill="#8a6a4a"/>`}
+if(v!=='n')for(let j=0;j<3;j++)s+=`<circle cx="${250+j*45}" cy="${40+j*15}" r="12" fill="${['#E07B39','#D64545','#f2c14e'][j]}"/><rect x="${247+j*45}" y="${55+j*15}" width="6" height="5" fill="#6b4b2b"/>`}
+s+=c.t==='cadir'?TN(290):c.t==='karavan'?KR(270):KR(230)+TN(310);
+if(v!=='g')s+=`<rect width="400" height="200" fill="${v==='n'?'#0a1430':'#d0603a'}" opacity="${v==='n'?.28:.1}"/>`;
+if(v==='n'){const fx=c.t==='ikisi'?300:360;s+=`<circle cx="${fx}" cy="190" r="12" fill="#ffb347" opacity=".4"/><path d="M${fx-4} 193l4-11 4 11z" fill="#ffd36b"/>`}
+return s+'</svg>'}
+/* ---------- geo ---------- */
+function hav(a,b){const r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+function route(from,c){const s=P[from],e=[c.lat,c.lon],km=hav(s,e),n=Math.max(1,Math.round(km/110)),st=[];
+for(let i=1;i<n;i++){const f=i/n,pt=[s[0]+(e[0]-s[0])*f,s[1]+(e[1]-s[1])*f];let best=null,bd=1e9;
+for(const k in P){const d=hav(pt,P[k]);if(d<bd){bd=d;best=k}}
+if(bd<90&&best!==from&&best!==c.il&&!st.includes(best))st.push(best)}
+return{km:Math.max(1,Math.round(km)),stops:[from,...st]}}
+const fmtH=h=>h<1?Math.max(5,Math.round(h*60))+' dk':Math.floor(h)+' sa '+Math.round(h%1*60)+' dk';
+async function locate(){try{if(Geo){const perm=await Geo.requestPermissions().catch(()=>null);if(perm&&perm.location==='denied')throw new Error('denied');const p=await Geo.getCurrentPosition({enableHighAccuracy:false,timeout:12000});return[p.coords.latitude,p.coords.longitude]}}catch(e){if(String(e&&e.message).includes('denied'))throw e}
+  return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('yok'));navigator.geolocation.getCurrentPosition(p=>res([p.coords.latitude,p.coords.longitude]),rej,{timeout:12000,maximumAge:600000})})}
+const kmTo=c=>me?Math.round(hav(me,[c.lat,c.lon])):null;
+/* ---------- list ---------- */
+function match(c){const q=F.q.trim().toLocaleLowerCase('tr');
+if(q&&!(c.n+' '+c.il+' '+c.d+' '+TYP[c.t]).toLocaleLowerCase('tr').includes(q))return false;
+if(F.t&&(F.t==='ikisi'?c.t!=='ikisi':!(c.t===F.t||c.t==='ikisi')))return false;
+if(F.am.some(a=>!c.am.includes(a)))return false;return!F.il||c.il===F.il}
+const amI=a=>a.split('').map(k=>`<span title="${AM[k]}" aria-label="${AM[k]}">${ic(I[k],18)}</span>`).join('');
+function card(c){const f=S.favs.includes(c.id),k=kmTo(c);return`<div class="card" data-act="open" data-id="${c.id}" role="button" aria-label="${esc(c.n)}, ${esc(c.il)}"><div class="thumb">${scene(c,c.id%4?'g':'a')}${k!=null?`<span class="km">${k} km</span>`:''}<button class="hb${f?' on':''}" data-act="fav" data-id="${c.id}" aria-label="${f?'Favorilerden çıkar':'Favorilere ekle'}">${ic(I.heart,22)}</button></div><div class="cb"><h3>${c.n}</h3><div class="sub">${ic(I.pin,14)}${c.il}</div><div class="cf"><span class="badge ${c.t}">${TYP[c.t]}</span><span class="ams">${amI(c.am)}</span></div></div></div>`}
+const empty=(icon,msg,btn='')=>`<div class="empty">${ic(icon,48)}<p>${msg}</p>${btn}</div>`;
+function rChips(){$('#chips').innerHTML=[['cadir','Çadır'],['karavan','Karavan'],['ikisi','İkisi']].map(([v,l])=>`<button class="chip${F.t===v?' on':''}" data-act="type" data-v="${v}">${l}</button>`).join('')+'<span class="sep"></span>'+
+['e','s','d'].map(k=>`<button class="chip${F.am.includes(k)?' on':''}" data-act="am" data-v="${k}">${ic(I[k],16)}${AM[k]}</button>`).join('')+'<span class="sep"></span>'+
+`<select class="chip${F.il?' on':''}" id="il" aria-label="İl seç"><option value="">Tüm iller ▾</option>${[...new Set(camps.map(c=>c.il))].sort(trS).map(i=>`<option${F.il===i?' selected':''}>${i}</option>`).join('')}</select>`;
+$('#near').innerHTML=ic(I.loc,16)+(nearOn?'Yakınımdakiler':'Yakınımdakiler');$('#near').classList.toggle('on',nearOn)}
+function rList(){let r=camps.filter(match);if(nearOn&&me)r=r.slice().sort((a,b)=>kmTo(a)-kmTo(b));$('#cnt').textContent=r.length+' kamp alanı';
+$('#list').innerHTML=r.length?r.map(card).join(''):empty(I.search,'Sonuç bulunamadı. Filtreleri azaltmayı dene.','<button class="btn p" data-act="clear">Filtreleri temizle</button>')}
+const upd=()=>{rChips();rList()};
+const favHTML=()=>{const l=camps.filter(c=>S.favs.includes(c.id));return l.length?l.map(card).join(''):empty(I.heart,'Henüz favorin yok. Kalp ikonuna dokunarak kamp kaydet.','<button class="btn p" data-act="tab" data-v="kesfet">Kampları keşfet</button>')};
+function rPlan(){document.querySelectorAll('#plan .seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===ptab));let h;
+if(ptab==='n'){const l=camps.filter(c=>S.notes[c.id]&&S.notes[c.id].trim());
+h=l.length?l.map(c=>`<div class="card" data-act="open" data-id="${c.id}"><div class="cb ch"><div class="mini">${scene(c)}</div><div class="grow"><h3>${c.n}</h3><p class="np">${esc(S.notes[c.id])}</p></div><button class="hb" data-act="delNote" data-id="${c.id}" aria-label="Notu sil">${ic(I.trash)}</button></div></div>`).join(''):empty(I.note,'Henüz not yok. Bir kampın detayında not yazabilirsin.')}
+else{const l=S.plans.filter(p=>byId(p.cid)&&P[p.from]);
+h=l.length?l.map(p=>{const c=byId(p.cid),s=route(p.from,c).stops.slice(1);return`<div class="card" data-act="open" data-id="${c.id}"><div class="cb ch"><div class="mini">${scene(c)}</div><div class="grow"><h3>${esc(p.from)} → ${c.n}</h3><div class="sub">~${p.km} km kuş uçuşu · ${new Date(p.date).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}</div>${s.length?`<p class="np">Duraklar: ${s.join(' · ')}</p>`:''}</div><div class="acts"><button class="hb nv" data-act="nav" data-id="${c.id}" data-from="${esc(p.from)}" aria-label="Navigasyonda aç">${ic(I.nav)}</button><button class="hb" data-act="delPlan" data-id="${p.id}" aria-label="Planı sil">${ic(I.trash)}</button></div></div></div>`}).join(''):empty(I.map,'Kayıtlı yol planın yok. Bir kampta Yol Planı\'na dokun.')}
+$('#pbody').innerHTML=h}
+function rDetail(){const c=byId(cur),f=S.favs.includes(c.id),co=c.lat.toFixed(4)+', '+c.lon.toFixed(4),k=kmTo(c);
+$('#detail').innerHTML=`<div class="hero"><div class="sv">${scene(c,hv)}</div><div class="hg"></div><div class="dtop"><button class="ib" data-act="back" aria-label="Geri">${ic(I.back,22)}</button><div class="r"><button class="ib" data-act="share" data-id="${c.id}" aria-label="Paylaş">${ic(I.share,20)}</button><button class="hb${f?' on':''}" data-act="fav" data-id="${c.id}" aria-label="${f?'Favorilerden çıkar':'Favorilere ekle'}">${ic(I.heart,22)}</button></div></div><div class="ht"><span class="tag">Temsili çizim</span><h1>${c.n}</h1><p>${c.il} · ${TYP[c.t]}${k!=null?` · ${k} km uzakta`:''}</p></div></div>
+<div class="db"><section><h4>Açıklama</h4><p>${c.d}</p></section>
+<section><h4>Görünüm</h4><div class="gal">${VAR.map(([v,l])=>`<button class="${v===hv?'on':''}" data-act="hv" data-v="${v}" aria-label="${l} görünümü"><div class="gi">${scene(c,v)}</div><span>${l}</span></button>`).join('')}</div></section>
+<section><h4>Olanaklar</h4><div class="grid">${['e','s','d'].map(x=>{const h=c.am.includes(x);return`<div class="am${h?'':' off'}">${ic(I[x],22)}<span>${AM[x]}</span><small>${h?'Var':'Yok'}</small></div>`}).join('')}</div></section>
+<section><h4>Koordinat</h4><div class="coord"><code>${co}</code><button class="cp" data-act="copy" data-v="${co}">${ic(I.copy,16)}Kopyala</button></div></section>
+<section><h4>Notum</h4><textarea id="note" placeholder="Bu kamp hakkında notlarını yaz…" aria-label="Not">${esc(S.notes[c.id]||'')}</textarea><small id="ns">Otomatik kaydedilir</small></section>
+<p class="hint">Bilgiler fikir vermek içindir; gitmeden önce işletmeyle doğrulayın.</p></div>
+<div class="fb"><button class="btn g" data-act="plan">${ic(I.map,18)}Yol Planı</button><button class="btn a" data-act="nav" data-id="${c.id}">${ic(I.nav,18)}Yol Tarifi Al</button></div>`}
+function rSettings(){$('#abody').innerHTML=`<section><h4>Tercihler</h4>
+<div class="set"><div><b>Varsayılan harita</b><br><span>Yol tarifi bu uygulamada açılır</span></div><select class="sel" id="setNav" aria-label="Varsayılan harita"><option value="">Her seferinde sor</option>${Object.entries(NAV).map(([k,v])=>`<option value="${k}"${S.nav===k?' selected':''}>${v[0]}</option>`).join('')}</select></div>
+<div class="set"><div><b>Görünüm</b><br><span>Açık veya koyu tema</span></div><select class="sel" id="setTheme" aria-label="Tema"><option value="sys"${S.theme==='sys'?' selected':''}>Sistem</option><option value="light"${S.theme==='light'?' selected':''}>Açık</option><option value="dark"${S.theme==='dark'?' selected':''}>Koyu</option></select></div></section>
+<section><h4>Verilerim</h4><div class="set"><div><b>${S.favs.length} favori · ${Object.keys(S.notes).length} not · ${S.plans.length} plan</b><br><span>Yalnızca bu cihazda saklanır</span></div></div>
+<button class="btn r wide" data-act="reset">Tüm verileri sıfırla</button></section>
+<section><h4>Hakkında</h4>
+<button class="set" data-act="doc" data-v="privacy"><b>Gizlilik politikası</b>${ic(I.chev,18)}</button>
+<button class="set" data-act="doc" data-v="about"><b>Tentu hakkında</b>${ic(I.chev,18)}</button>
+<button class="set" data-act="url" data-v="${SUPPORT}"><b>Destek ve geri bildirim</b>${ic(I.ext,18)}</button>
+<button class="set" data-act="onb"><b>Tanıtımı yeniden göster</b>${ic(I.chev,18)}</button>
+<div class="set"><span>Sürüm</span><span>${VERSION}</span></div></section>`}
+const DOCS={privacy:['Gizlilik politikası',`<p>Tentu kişisel veri toplamaz, hesap gerektirmez ve hiçbir veriyi sunucuya göndermez.</p>
+<h3>Cihazında saklananlar</h3><ul><li>Favori kampların, notların ve yol planların</li><li>Harita ve tema tercihlerin</li></ul><p>Bu bilgiler yalnızca senin cihazında durur. Ayarlar → Tüm verileri sıfırla ile istediğin zaman silebilirsin; uygulamayı silmek de hepsini kaldırır.</p>
+<h3>Konum</h3><p>"Yakınımdakiler" özelliğini açarsan konumun yalnızca kampları mesafeye göre sıralamak için cihazında kullanılır, kaydedilmez ve paylaşılmaz.</p>
+<h3>Harita uygulamaları</h3><p>Yol tarifi aldığında seçtiğin harita uygulaması (Apple, Google veya Yandex) açılır; o uygulamanın kendi gizlilik politikası geçerlidir.</p>
+<p>Tam metin: <a href="#" data-act="url" data-v="${PRIVACY}">${PRIVACY.replace('https://','')}</a></p>`],
+about:['Tentu hakkında',`<p>Tentu, Türkiye'deki kamp ve karavan noktalarını keşfetmen, favorilemen, not alman ve yol planı yapman için hazırlanmış sade bir rehberdir. İnternet olmadan da çalışır.</p>
+<p>Kamp bilgileri ve çizimler fikir vermek içindir. Fiyat, açık olma durumu ve olanakları gitmeden önce işletmeyle doğrula.</p><p>PMKCSOFTWARE · Sürüm ${VERSION}</p>`]};
+function rDoc(k){const[t,b]=DOCS[k];$('#doc').innerHTML=`<div style="padding-top:env(safe-area-inset-top)"><button class="ib" style="background:var(--seg);color:var(--t);margin:8px 0" data-act="back" aria-label="Geri">${ic(I.back,22)}</button><h2 class="h2">${t}</h2><section class="prose">${b}</section></div>`}
+/* ---------- navigation ---------- */
+function go(v){view=v;document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===v));
+$('#tabs').classList.toggle('hide',v==='detail'||v==='doc');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+if(v==='kesfet')rList();else if(v==='fav')$('#favl').innerHTML=favHTML();else if(v==='plan')rPlan();else if(v==='ayar')rSettings();else if(v==='detail')rDetail();scrollTo(0,0)}
+function togFav(id){tap();const i=S.favs.indexOf(id),add=i<0;add?S.favs.push(id):S.favs.splice(i,1);save();toast(add?'Favorilere eklendi':'Favorilerden çıkarıldı');
+document.querySelectorAll(`[data-act="fav"][data-id="${id}"]`).forEach(b=>{b.classList.toggle('on',add);b.setAttribute('aria-label',add?'Favorilerden çıkar':'Favorilere ekle')});
+if(view==='fav')$('#favl').innerHTML=favHTML()}
+function copyTxt(t){const ok=()=>toast('Koordinat kopyalandı');
+const fb=()=>{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand('copy')}catch(e){}x.remove();r?ok():toast('Kopyalanamadı: '+t)};
+try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);return}}catch(e){}fb()}
+async function shareCamp(id){const c=byId(id),text=`${c.n} (${c.il}) – ${TYP[c.t]}. Tentu ile keşfettim.`,url=`https://maps.apple.com/?q=${encodeURIComponent(c.n)}&ll=${c.lat},${c.lon}`;
+try{if(Share){await Share.share({title:c.n,text,url,dialogTitle:'Kampı paylaş'});return}if(navigator.share){await navigator.share({title:c.n,text,url});return}}catch(e){return}copyTxt(text+' '+url)}
+function openPlan(){const c=byId(cur);$('#shc').innerHTML=`<h3>Yol Planı</h3><p class="sub">Hedef: ${c.n} (${c.il})</p><label>Başlangıç ili<select class="sel" id="from">${Object.keys(P).sort(trS).map(p=>`<option${p===lastFrom?' selected':''}>${p}</option>`).join('')}</select></label><div id="pr"></div><div class="row"><button class="btn g" data-act="close">Vazgeç</button><button class="btn a" data-act="savePlan">Planı Kaydet</button></div><button class="btn p wide" data-act="navFrom">${ic(I.nav,18)}Navigasyonda Aç</button>`;
+$('#sh').classList.add('on');calc()}
+function calc(){const from=$('#from').value,c=byId(cur),r=route(from,c),road=Math.round(r.km*1.3);lastFrom=from;RT={from,km:r.km};
+$('#pr').innerHTML=`<div class="dist">Kuş uçuşu yaklaşık <b>${r.km} km</b><small>Karayolu tahmini ~${road} km · ≈ ${fmtH(road/75)} sürüş</small></div><h4>Rota durakları</h4><ul class="stops">${r.stops.map((s,i)=>`<li><span class="dot"></span><div><b>${s}</b><small>${i?'~'+Math.round(hav(P[from],P[s]))+' km':'Başlangıç'}</small></div></li>`).join('')}<li><span class="dot end"></span><div><b>${c.n}</b><small>${c.il} · Varış</small></div></li></ul>`}
+function savePlan(){if(!RT)return;S.plans.unshift({id:Date.now(),from:RT.from,cid:cur,km:RT.km,date:new Date().toISOString()});save();tap();$('#sh').classList.remove('on');toast('Plan kaydedildi · Planım\'da görebilirsin')}
+function navTo(k,id,from){const c=byId(id),o=from&&P[from]?P[from].join(','):'';S.nav=k;save();$('#sh').classList.remove('on');openURL(NAV[k][4](c,o))}
+function openNav(id,from){if(S.nav&&NAV[S.nav]&&!from){navTo(S.nav,id,'');toast(NAV[S.nav][0]+' açılıyor · Ayarlar\'dan değiştirebilirsin');return}
+const c=byId(id),ks=Object.keys(NAV).sort((a,b)=>(b===S.nav)-(a===S.nav));
+$('#shc').innerHTML=`<h3>Yol Tarifi</h3><p class="sub">${ic(I.pin,14)}${c.n} · ${from?esc(from)+' çıkışlı':'Bulunduğun konumdan'}</p>${ks.map(k=>{const[n,col,l,sub]=NAV[k];return`<button class="nav" data-act="navGo" data-k="${k}" data-id="${id}" data-from="${esc(from||'')}"><span class="nl" style="background:${col}">${l}</span><span><b>${n}</b><small class="${k===S.nav?'pf':''}">${k===S.nav?'Son tercihin':sub}</small></span><span class="go">${ic(I.ext,18)}</span></button>`}).join('')}<p class="hint">Seçimin hatırlanır; Ayarlar'dan değiştirebilirsin. Yol tarifi için internet gerekir.</p><button class="btn g wide" data-act="close">Kapat</button>`;
+$('#sh').classList.add('on')}
+function ask(title,msg,yes,fn){pend=fn;$('#dl').innerHTML=`<div class="dlg" role="alertdialog"><h3>${title}</h3><p>${msg}</p><div class="row"><button class="btn g" data-act="no">Vazgeç</button><button class="btn r" data-act="yes">${yes}</button></div></div>`;$('#dl').classList.add('on')}
+const closeDl=()=>{$('#dl').classList.remove('on');pend=null};
+/* ---------- onboarding ---------- */
+const OB=[['Türkiye\'nin kampları cebinde','Deniz, göl, dağ ve orman: '+camps.length+' kamp ve karavan noktasını tek yerde keşfet.',3],
+['Filtrele, favorile, not al','Elektrik, su ve duşa göre filtrele. Beğendiklerini kaydet, her kampa kendi notunu ekle.',12],
+['Yolunu planla','Mesafeyi ve durakları gör, tek dokunuşla Apple, Google veya Yandex Haritalar\'da yol tarifi al.',19]];
+function showOnb(i=0){let o=$('#ob');if(!o){o=document.createElement('div');o.id='ob';o.className='ob';o.setAttribute('role','dialog');document.body.appendChild(o)}
+const[t,d,cid]=OB[i];o.innerHTML=`<div style="display:flex;justify-content:flex-end"><button class="btn g" style="min-height:40px" data-act="obDone">Atla</button></div><div class="art">${scene(byId(cid),['g','a','n'][i])}</div><div class="dots">${OB.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><h2>${t}</h2><p>${d}</p><button class="btn p" style="width:100%" data-act="${i<OB.length-1?'obNext':'obDone'}" data-v="${i+1}">${i<OB.length-1?'Devam':'Başlayalım'}</button>`}
+/* ---------- theme ---------- */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){const dark=S.theme==='dark'||(S.theme==='sys'&&mq.matches);document.documentElement.classList.toggle('dark',dark);
+document.querySelector('meta[name=theme-color]').content=dark?'#121614':'#2F6B4F';try{StatusBar&&StatusBar.setStyle({style:dark?'DARK':'LIGHT'})}catch(e){}}
+mq.addEventListener&&mq.addEventListener('change',applyTheme);
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{if(e.target.classList.contains('ov')){e.target.classList.remove('on');pend=null;return}
+const el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='A')e.preventDefault();const a=el.dataset.act,id=+el.dataset.id;
+switch(a){case'open':if(view!=='detail')prev=view;cur=id;hv='g';go('detail');break;
+case'fav':e.stopPropagation();togFav(id);break;case'tab':go(el.dataset.v);break;case'ptab':ptab=el.dataset.v;rPlan();break;
+case'back':go(view==='doc'?'ayar':prev);break;case'type':F.t=F.t===el.dataset.v?'':el.dataset.v;upd();break;
+case'am':{const v=el.dataset.v,i=F.am.indexOf(v);i<0?F.am.push(v):F.am.splice(i,1);upd();break}
+case'clear':F.q='';F.t='';F.am=[];F.il='';$('#q').value='';upd();break;
+case'near':if(nearOn){nearOn=false;upd();break}toast('Konumun alınıyor…');try{me=await locate();nearOn=true;tap();upd();toast('Kamplar yakınlığa göre sıralandı')}catch(err){toast(String(err&&err.message).includes('denied')?'Konum izni kapalı. Ayarlar → Tentu → Konum\'dan açabilirsin.':'Konum alınamadı')}break;
+case'hv':hv=el.dataset.v;document.querySelector('#detail .sv').innerHTML=scene(byId(cur),hv);document.querySelectorAll('.gal button').forEach(b=>b.classList.toggle('on',b.dataset.v===hv));break;
+case'copy':copyTxt(el.dataset.v);break;case'share':shareCamp(id);break;case'plan':openPlan();break;
+case'nav':e.stopPropagation();openNav(id,el.dataset.from||'');break;case'navFrom':openNav(cur,lastFrom);break;
+case'navGo':navTo(el.dataset.k,id,el.dataset.from);break;
+case'close':$('#sh').classList.remove('on');break;case'savePlan':savePlan();break;
+case'delPlan':e.stopPropagation();ask('Planı sil','Bu yol planı kalıcı olarak silinecek.','Sil',()=>{S.plans=S.plans.filter(p=>p.id!==id);save();rPlan();toast('Plan silindi')});break;
+case'delNote':e.stopPropagation();ask('Notu sil',byId(id).n+' için yazdığın not silinecek.','Sil',()=>{delete S.notes[id];save();rPlan();toast('Not silindi')});break;
+case'reset':ask('Tüm veriler silinsin mi?','Favoriler, notlar, yol planları ve tercihler bu cihazdan silinecek. Bu işlem geri alınamaz.','Sıfırla',()=>{S={favs:[],notes:{},plans:[],nav:'',theme:'sys',onb:true};save();applyTheme();rSettings();toast('Veriler sıfırlandı')});break;
+case'doc':rDoc(el.dataset.v);view='doc';document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='doc'));$('#tabs').classList.add('hide');scrollTo(0,0);break;
+case'url':openURL(el.dataset.v);break;
+case'onb':showOnb(0);break;case'obNext':showOnb(+el.dataset.v);break;case'obDone':{const o=$('#ob');o&&o.remove();S.onb=true;save();break}
+case'no':closeDl();break;case'yes':{const f=pend;closeDl();f&&f();break}}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){F.q=e.target.value;rList()}
+else if(e.target.id==='note'){const v=e.target.value;v.trim()?S.notes[cur]=v:delete S.notes[cur];const n=$('#ns');if(n)n.textContent='Kaydediliyor…';
+clearTimeout(nt);nt=setTimeout(()=>{save();const m=$('#ns');if(m)m.textContent='Kaydedildi ✓'},400)}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='il'){F.il=e.target.value;upd()}else if(id==='from')calc();
+else if(id==='setNav'){S.nav=e.target.value;save();toast('Varsayılan harita kaydedildi')}else if(id==='setTheme'){S.theme=e.target.value;save();applyTheme()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sh').classList.remove('on');closeDl()}});
+/* ---------- start ---------- */
+$('#logo').innerHTML=ic(I.tent,28);$('#sbox').insertAdjacentHTML('afterbegin',ic(I.search));
+$('#tabs').innerHTML=[['kesfet','Keşfet',I.compass],['fav','Favoriler',I.heart],['plan','Planım',I.map],['ayar','Ayarlar',I.gear]].map(([v,l,i])=>`<button data-act="tab" data-v="${v}" aria-label="${l}">${ic(i,22)}${l}</button>`).join('');
+(async()=>{await load();applyTheme();rChips();go('kesfet');if(!S.onb)showOnb(0);try{Splash&&Splash.hide()}catch(e){}
+try{const App=plug('App');App&&App.addListener('backButton',()=>{if(view==='detail'||view==='doc')go(view==='doc'?'ayar':prev)})}catch(e){}})();
+</script>
+</body>
+</html>

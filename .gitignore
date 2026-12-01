@@ -1,0 +1,8 @@
+node_modules/
+build/
+ci/AuthKey.p8
+*.p8
+ios/App/App/public/
+ios/App/Pods/
+DerivedData/
+.DS_Store

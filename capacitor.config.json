@@ -1,0 +1,10 @@
+{
+  "appId": "com.pmkcsoftware.tentu",
+  "appName": "Tentu",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#F6F3EC" },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#2F6B4F", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": true }
+  }
+}
